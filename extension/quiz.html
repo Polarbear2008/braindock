@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="irm-fullpage">
+    <header class="irm-fullpage-header">
+        <div class="irm-container">
+            <div class="irm-page-title">
+                <!-- Feather Icon: Brain (using Activity for now as Brain isn't standard Feather, or use Layers) -->
+                <!-- Let's use 'Zap' or 'Activity' for Quiz/Brain feel, or 'Book-Open' -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="color: var(--color-primary);">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <h1>Quiz</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="irm-fullpage-main">
+        <div class="irm-container">
+            <div id="quizContainer" class="irm-quiz-container"></div>
+        </div>
+    </main>
+
+    <script type="module" src="quiz-page.js"></script>
+</body>
+
+</html>

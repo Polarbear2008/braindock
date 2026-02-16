@@ -1,0 +1,75 @@
+// Context menu setup for "Add to Research Map".
+// This module is imported by background.js and registers listeners.
+
+import { handleSelectionCaptured } from './background.js';
+
+const MENU_ID = 'instant-research-add-node';
+
+console.log('📋 Context menu script loaded!');
+
+/**
+ * Create the custom context menu item on install/update.
+ */
+function createContextMenu() {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: MENU_ID,
+      title: 'Add to Research Map',
+      contexts: ['selection'],
+    });
+  });
+}
+
+chrome.runtime.onInstalled.addListener(() => {
+  createContextMenu();
+});
+
+/**
+ * When user clicks the menu, ask the content script for the exact selection
+ * using document.getSelection().toString(), then forward it to background logic.
+ */
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId !== MENU_ID || !tab || tab.id === undefined) {
+    console.log('Context menu clicked but conditions not met:', { menuItemId: info.menuItemId, tab });
+    return;
+  }
+
+  console.log('📋 Context menu clicked, sending GET_SELECTION to tab:', tab.id);
+
+  chrome.tabs.sendMessage(
+    tab.id,
+    { type: 'GET_SELECTION' },
+    (response) => {
+      // Check for errors
+      if (chrome.runtime.lastError) {
+        console.error('⚠️ Error sending message to content script:', chrome.runtime.lastError);
+        console.log('📌 Using fallback selection text from context menu');
+
+        // Try using the selection from info object as fallback
+        const text = info.selectionText || '';
+        if (text) {
+          console.log('📝 Fallback text:', text.substring(0, 50) + '...');
+          // Call the handler directly instead of sending a message
+          handleSelectionCaptured(text, tab.url || '').then(result => {
+            console.log('✅ Fallback capture result:', result);
+          }).catch(error => {
+            console.error('❌ Fallback capture error:', error);
+          });
+        }
+        return;
+      }
+
+      const text = response && response.text ? response.text : '';
+      const sourceUrl = response && response.sourceUrl ? response.sourceUrl : tab.url || '';
+
+      console.log('📨 Got selection from content script:', { text: text.substring(0, 50) + '...', sourceUrl });
+
+      // Call the handler directly instead of sending a message
+      handleSelectionCaptured(text, sourceUrl).then(result => {
+        console.log('✅ Capture result:', result);
+      }).catch(error => {
+        console.error('❌ Capture error:', error);
+      });
+    }
+  );
+});

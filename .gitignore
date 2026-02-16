@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+dist/
+build/
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+.agent/
+.gemini/
+.vscode/
+.history/

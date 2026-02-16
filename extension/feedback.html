@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We're Sorry to See You Go 😢</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'hsl(210, 40%, 98%)',
+                        foreground: 'hsl(222, 47%, 11%)',
+                        card: 'hsl(0, 0%, 100%)',
+                        primary: 'hsl(217, 91%, 60%)',
+                        'primary-foreground': 'hsl(0, 0%, 100%)',
+                        secondary: 'hsl(210, 40%, 96%)',
+                        muted: 'hsl(210, 40%, 96%)',
+                        'muted-foreground': 'hsl(215, 16%, 47%)',
+                        accent: 'hsl(199, 89%, 48%)',
+                        border: 'hsl(214, 32%, 91%)',
+                        destructive: 'hsl(0, 84%, 60%)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px hsla(222, 47%, 11%, 0.08)',
+                        'card': '0 8px 30px -4px hsla(222, 47%, 11%, 0.1)',
+                        'hover': '0 20px 40px -8px hsla(222, 47%, 11%, 0.15)',
+                        'glow': '0 0 60px -10px hsla(217, 91%, 60%, 0.4)',
+                        'button': '0 4px 14px -2px hsla(217, 91%, 60%, 0.4)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+                        'fade-up': 'fade-up 0.8s ease-out forwards',
+                        'scale-in': 'scale-in 0.6s ease-out forwards',
+                        'sway': 'sway 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(1deg)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.6' },
+                            '50%': { opacity: '1' },
+                        },
+                        'fade-up': {
+                            from: { opacity: '0', transform: 'translateY(30px)' },
+                            to: { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'scale-in': {
+                            from: { opacity: '0', transform: 'scale(0.9)' },
+                            to: { opacity: '1', transform: 'scale(1)' },
+                        },
+                        sway: {
+                            '0%, 100%': { transform: 'rotate(-5deg)' },
+                            '50%': { transform: 'rotate(5deg)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .gradient-hero {
+            background: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(210 50% 96%) 50%, hsl(210 60% 94%) 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, hsl(217, 91%, 60%), hsl(199, 89%, 48%));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .glass-panel-strong {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+        }
+
+        .animate-delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .animate-delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .animate-delay-300 {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+
+<body class="gradient-hero min-h-screen overflow-x-hidden">
+    <!-- Background glow effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/5 rounded-full blur-3xl animate-pulse-glow"
+            style="animation-delay: 1.5s;"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-6 py-12 max-w-4xl min-h-screen flex items-center justify-center">
+        <!-- Feedback Form Container -->
+        <div id="feedback-form-container" class="w-full">
+            <!-- Header -->
+            <header class="text-center mb-12 animate-fade-up">
+                <div class="text-7xl mb-6 animate-sway">😢</div>
+                <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">
+                    We're Sorry to See You Go
+                </h1>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Your feedback helps us improve BrainDock for everyone
+                </p>
+            </header>
+
+            <!-- Form -->
+            <form id="feedback-form"
+                class="glass-panel-strong rounded-3xl p-8 md:p-10 border border-border/50 shadow-hover animate-fade-up animate-delay-200">
+                <!-- Reason Selection -->
+                <div class="mb-8">
+                    <label class="block text-lg font-semibold text-foreground mb-4">
+                        Why are you uninstalling BrainDock?
+                    </label>
+                    <div class="space-y-3">
+                        <label
+                            class="reason-option flex items-center p-4 border-2 border-border rounded-xl cursor-pointer transition-all duration-300 hover:border-primary/50 hover:bg-secondary/50 hover:translate-x-1">
+                            <input type="radio" name="reason" value="not-useful"
+                                class="w-5 h-5 text-primary focus:ring-2 focus:ring-primary/20">
+                            <span class="ml-3 text-foreground font-medium">It wasn't useful for my needs</span>
+                        </label>
+                        <label
+                            class="reason-option flex items-center p-4 border-2 border-border rounded-xl cursor-pointer transition-all duration-300 hover:border-primary/50 hover:bg-secondary/50 hover:translate-x-1">
+                            <input type="radio" name="reason" value="too-complex"
+                                class="w-5 h-5 text-primary focus:ring-2 focus:ring-primary/20">
+                            <span class="ml-3 text-foreground font-medium">Too complex or hard to use</span>
+                        </label>
+                        <label
+                            class="reason-option flex items-center p-4 border-2 border-border rounded-xl cursor-pointer transition-all duration-300 hover:border-primary/50 hover:bg-secondary/50 hover:translate-x-1">
+                            <input type="radio" name="reason" value="performance"
+                                class="w-5 h-5 text-primary focus:ring-2 focus:ring-primary/20">
+                            <span class="ml-3 text-foreground font-medium">Performance or technical issues</span>
+                        </label>
+                        <label
+                            class="reason-option flex items-center p-4 border-2 border-border rounded-xl cursor-pointer transition-all duration-300 hover:border-primary/50 hover:bg-secondary/50 hover:translate-x-1">
+                            <input type="radio" name="reason" value="missing-features"
+                                class="w-5 h-5 text-primary focus:ring-2 focus:ring-primary/20">
+                            <span class="ml-3 text-foreground font-medium">Missing features I need</span>
+                        </label>
+                        <label
+                            class="reason-option flex items-center p-4 border-2 border-border rounded-xl cursor-pointer transition-all duration-300 hover:border-primary/50 hover:bg-secondary/50 hover:translate-x-1">
+                            <input type="radio" name="reason" value="privacy"
+                                class="w-5 h-5 text-primary focus:ring-2 focus:ring-primary/20">
+                            <span class="ml-3 text-foreground font-medium">Privacy concerns</span>
+                        </label>
+                        <label
+                            class="reason-option flex items-center p-4 border-2 border-border rounded-xl cursor-pointer transition-all duration-300 hover:border-primary/50 hover:bg-secondary/50 hover:translate-x-1">
+                            <input type="radio" name="reason" value="other"
+                                class="w-5 h-5 text-primary focus:ring-2 focus:ring-primary/20">
+                            <span class="ml-3 text-foreground font-medium">Other reason</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Additional Feedback -->
+                <div class="mb-8">
+                    <label for="additional-feedback" class="block text-lg font-semibold text-foreground mb-4">
+                        Tell us more (optional)
+                    </label>
+                    <textarea id="additional-feedback" rows="4" maxlength="500"
+                        placeholder="What could we have done better? What features would make you reconsider?"
+                        class="w-full px-4 py-3 border-2 border-border rounded-xl bg-background text-foreground placeholder-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all resize-none"></textarea>
+                    <div class="text-right text-sm text-muted-foreground mt-2">
+                        <span id="char-count">0</span>/500 characters
+                    </div>
+                </div>
+
+                <!-- Reconsider Box -->
+                <div
+                    class="bg-gradient-to-r from-primary/5 to-accent/5 border-2 border-primary/20 rounded-2xl p-6 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl">💡</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-foreground mb-2">Did you know?</h3>
+                            <p class="text-muted-foreground leading-relaxed">
+                                BrainDock can help you retain 3x more information from your reading.
+                                We're constantly improving based on feedback like yours!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button type="button" id="skip-btn"
+                        class="flex-1 bg-card/80 backdrop-blur-sm text-foreground px-6 py-3 rounded-xl font-medium border border-border/50 shadow-soft transition-all duration-300 hover:bg-card hover:shadow-card">
+                        Skip
+                    </button>
+                    <button type="submit" id="submit-btn" disabled
+                        class="flex-1 bg-gradient-to-r from-primary to-primary/90 text-white px-6 py-3 rounded-xl font-semibold shadow-button transition-all duration-300 hover:shadow-glow hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100">
+                        Submit Feedback
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Thank You Container -->
+        <div id="thank-you-container" class="hidden w-full animate-fade-up">
+            <div class="glass-panel-strong rounded-3xl p-10 border border-border/50 shadow-hover text-center">
+                <div class="text-7xl mb-6 animate-float">🙏</div>
+                <h2 class="text-4xl font-bold text-foreground mb-4">
+                    Thank You for Your Feedback!
+                </h2>
+                <p class="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+                    Your input is invaluable and will help us make BrainDock better for everyone.
+                    We hope to see you again in the future!
+                </p>
+                <a href="https://braindock.com"
+                    class="inline-block bg-gradient-to-r from-primary to-primary/90 text-white px-8 py-4 rounded-xl font-semibold shadow-button transition-all duration-300 hover:shadow-glow hover:scale-[1.02]">
+                    Visit Our Website
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="feedback.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainDock</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="irm-sidepanel-body">
+    <!-- Premium Header -->
+    <header class="irm-glass-header">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                <img src="Assets/logo.png" alt="BrainDock" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div>
+                <h1 class="irm-app-title" style="margin: 0; font-size: 20px;">BrainDock</h1>
+                <p class="irm-tagline" style="margin: 0;">Turn reading into understanding</p>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;">
+            <div
+                style="background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-soft);">
+                <div style="font-size: 24px; font-weight: 700; color: var(--primary);" id="totalConceptsCount">0</div>
+                <div style="font-size: 12px; color: var(--muted-foreground); margin-top: 4px;">Concepts</div>
+            </div>
+            <div
+                style="background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-soft);">
+                <div style="font-size: 24px; font-weight: 700; color: var(--accent);" id="masteryPercentage">0%</div>
+                <div style="font-size: 12px; color: var(--muted-foreground); margin-top: 4px;">Mastery</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="irm-scroll-container">
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 8px; margin-bottom: 24px;">
+            <button class="btn-primary" id="generateQuizBtn"
+                style="flex: 1; padding: 14px 20px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Generate Quiz</span>
+            </button>
+            <button class="btn-secondary" id="refreshNodesBtn"
+                style="padding: 14px; display: flex; align-items: center; justify-content: center; border-radius: 12px; min-width: 48px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="irm-controls-section">
+            <div class="irm-search-bar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted-foreground);">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search concepts..." style="padding-left: 48px;" />
+            </div>
+
+            <div class="irm-filter-dropdown">
+                <select id="domainFilter">
+                    <option value="all">All Domains</option>
+                    <option value="physics">Physics</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="biology">Biology</option>
+                    <option value="psychology">Psychology</option>
+                    <option value="math">Math</option>
+                    <option value="cs">Computer Science</option>
+                    <option value="economics">Economics</option>
+                    <option value="history">History</option>
+                    <option value="law">Law</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Quiz Section (Show when active) -->
+        <section id="quizSection" class="irm-section" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                <h2 class="irm-section-header" style="margin: 0;">Quiz</h2>
+                <button id="closeQuizBtn"
+                    style="background: none; border: none; cursor: pointer; color: var(--muted-foreground); padding: 4px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div id="quizContainer" class="irm-quiz-container">
+                <!-- Quiz content injected here -->
+            </div>
+        </section>
+
+        <!-- Knowledge Nodes -->
+        <section class="irm-section">
+            <h2 class="irm-section-header">Knowledge Nodes</h2>
+            <div id="nodeList" class="irm-cards-grid">
+                <div style="text-align: center; padding: 40px 20px; color: var(--muted-foreground);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        style="margin: 0 auto 16px; opacity: 0.3;">
+                        <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                        </path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                    <p style="font-size: 14px; margin: 0;">No concepts yet</p>
+                    <p style="font-size: 13px; margin-top: 8px; opacity: 0.7;">Highlight text on any webpage to get
+                        started</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weak Nodes -->
+        <section class="irm-section">
+            <h2 class="irm-section-header">Needs Review</h2>
+            <div id="weakNodeList" class="irm-cards-grid">
+                <div style="text-align: center; padding: 20px; color: var(--muted-foreground); font-size: 13px;">
+                    No concepts need review
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="irm-footer">
+        <p>BrainDock — AI Learning Assistant</p>
+    </footer>
+
+    <script type="module" src="sidepanel.js"></script>
+</body>
+
+</html>

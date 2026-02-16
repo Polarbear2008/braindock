@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Map</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="irm-fullpage">
+    <header class="irm-fullpage-header">
+        <div class="irm-container">
+            <div class="irm-page-title">
+                <!-- Feather Icon: Map -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="color: var(--color-primary);">
+                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                    <line x1="8" y1="2" x2="8" y2="18"></line>
+                    <line x1="16" y1="6" x2="16" y2="22"></line>
+                </svg>
+                <h1>Research Map</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="irm-fullpage-main">
+        <div class="irm-container">
+            <div class="irm-filters">
+                <input type="text" id="searchInput" class="irm-input" placeholder="Search knowledge nodes..." />
+                <select id="domainFilter" class="irm-input">
+                    <option value="all">All Domains</option>
+                    <option value="physics">Physics</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="biology">Biology</option>
+                    <option value="cs">Computer Science</option>
+                    <option value="math">Math</option>
+                    <option value="general">General</option>
+                </select>
+            </div>
+
+            <section>
+                <h2 class="irm-section-title">Knowledge Nodes</h2>
+                <div id="nodeList" class="irm-node-grid"></div>
+            </section>
+
+            <div class="irm-divider"></div>
+
+            <section>
+                <h2 class="irm-section-title">Weak Nodes</h2>
+                <div id="weakNodeList" class="irm-node-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="map.js"></script>
+</body>
+
+</html>

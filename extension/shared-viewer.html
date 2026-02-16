@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Knowledge - BrainDock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Mastery Progress */
+        .mastery-bar {
+            background: #e5e7eb;
+            height: 12px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .mastery-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            transition: width 1s ease-out;
+            border-radius: 999px;
+        }
+
+        .mastery-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        /* Domain Sections */
+        .domain-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .domain-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .domain-icon {
+            font-size: 28px;
+        }
+
+        .domain-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .domain-count {
+            margin-left: auto;
+            background: #667eea;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Concept Cards */
+        .concept-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .concept-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .concept-card.weak {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .concept-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .concept-status {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .concept-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+            flex: 1;
+        }
+
+        .concept-summary {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            padding-left: 36px;
+        }
+
+        .weak-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .empty-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .empty-text {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .logo {
+                font-size: 36px;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+
+            .stat-value {
+                font-size: 28px;
+            }
+
+            .domain-section {
+                padding: 20px;
+            }
+
+            .concept-summary {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="app">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading shared knowledge...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Powered by <a href="https://braindock.app" target="_blank">BrainDock</a> - AI Learning Assistant
+    </div>
+
+    <script>
+        // Get share ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const shareId = urlParams.get('id') || window.location.hash.substring(1);
+
+        // Domain icons mapping
+        const domainIcons = {
+            'AI': '🤖',
+            'Artificial Intelligence': '🤖',
+            'Machine Learning': '🧠',
+            'Math': '📐',
+            'Mathematics': '📐',
+            'Physics': '⚛️',
+            'Chemistry': '🧪',
+            'Biology': '🧬',
+            'Computer Science': '💻',
+            'Programming': '👨‍💻',
+            'History': '📜',
+            'Literature': '📚',
+            'Science': '🔬',
+            'General': '📖'
+        };
+
+        function getDomainIcon(domain) {
+            return domainIcons[domain] || '📖';
+        }
+
+        function decodeShareData(shareId) {
+            try {
+                // For demo purposes, we'll decode from URL hash or query param
+                // In production, you'd fetch from your backend
+
+                // Try to decode if it's base64
+                if (shareId && shareId.length > 10) {
+                    const decoded = atob(shareId);
+                    return JSON.parse(decoded);
+                }
+
+                // Return null if no valid data
+                return null;
+            } catch (error) {
+                console.error('Error decoding share data:', error);
+                return null;
+            }
+        }
+
+        function renderSharedKnowledge(data) {
+            const app = document.getElementById('app');
+
+            if (!data || !data.concepts || data.concepts.length === 0) {
+                app.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <h2 class="empty-title">No Knowledge Found</h2>
+                        <p class="empty-text">This share link doesn't contain any knowledge data.<br>Make sure you have the correct link!</p>
+                        <a href="https://braindock.app" class="cta-button">Get BrainDock</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Group concepts by domain
+            const byDomain = {};
+            data.concepts.forEach(concept => {
+                const domain = concept.domain || 'General';
+                if (!byDomain[domain]) byDomain[domain] = [];
+                byDomain[domain].push(concept);
+            });
+
+            // Calculate stats
+            const totalConcepts = data.concepts.length;
+            const weakCount = data.concepts.filter(c => c.weak).length;
+            const masteredCount = totalConcepts - weakCount;
+            const masteryPercentage = data.mastery || Math.round((masteredCount / totalConcepts) * 100);
+
+            // Render header
+            let html = `
+                <div class="header">
+                    <div class="logo">BrainDock</div>
+                    <div class="subtitle">${data.title || 'Shared Knowledge'}</div>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">${totalConcepts}</div>
+                            <div class="stat-label">Concepts</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${masteredCount}</div>
+                            <div class="stat-label">Mastered</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${weakCount}</div>
+                            <div class="stat-label">Learning</div>
+                        </div>
+                    </div>
+
+                    <div class="mastery-bar">
+                        <div class="mastery-fill" style="width: 0%" data-width="${masteryPercentage}%"></div>
+                    </div>
+                    <div class="mastery-text">${masteryPercentage}% Mastery</div>
+                </div>
+            `;
+
+            // Render domain sections
+            Object.keys(byDomain).sort().forEach(domain => {
+                const concepts = byDomain[domain];
+                const icon = getDomainIcon(domain);
+
+                html += `
+                    <div class="domain-section">
+                        <div class="domain-header">
+                            <span class="domain-icon">${icon}</span>
+                            <h2 class="domain-title">${domain}</h2>
+                            <span class="domain-count">${concepts.length}</span>
+                        </div>
+                `;
+
+                concepts.forEach(concept => {
+                    const statusIcon = concept.weak ? '⚠️' : '✓';
+                    const cardClass = concept.weak ? 'concept-card weak' : 'concept-card';
+
+                    html += `
+                        <div class="${cardClass}">
+                            <div class="concept-header">
+                                <span class="concept-status">${statusIcon}</span>
+                                <h3 class="concept-title">${concept.concept}</h3>
+                            </div>
+                            <p class="concept-summary">${concept.summary || 'No summary available'}</p>
+                            ${concept.weak ? '<span class="weak-badge">Needs Review</span>' : ''}
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+            });
+
+            app.innerHTML = html;
+
+            // Animate mastery bar
+            setTimeout(() => {
+                const masteryBar = document.querySelector('.mastery-fill');
+                if (masteryBar) {
+                    masteryBar.style.width = masteryBar.getAttribute('data-width');
+                }
+            }, 100);
+        }
+
+        // Initialize
+        async function init() {
+            // Try to get data from URL
+            let shareData = null;
+
+            if (shareId) {
+                shareData = decodeShareData(shareId);
+            }
+
+            // If no data in URL, try to get from localStorage (for testing)
+            if (!shareData) {
+                const testData = localStorage.getItem('braindock_share_test');
+                if (testData) {
+                    try {
+                        shareData = JSON.parse(testData);
+                    } catch (e) {
+                        console.error('Error parsing test data:', e);
+                    }
+                }
+            }
+
+            // Render
+            setTimeout(() => {
+                renderSharedKnowledge(shareData);
+            }, 500);
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

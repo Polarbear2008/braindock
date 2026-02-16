@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Research Map</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="irm-sidebar">
+  <header class="irm-header">
+    <h1 class="irm-title">🗺️ Research Map</h1>
+  </header>
+
+  <main class="irm-main">
+    <div class="irm-filters">
+      <input type="text" id="searchInput" class="irm-input" placeholder="🔍 Search nodes..." />
+      <select id="domainFilter" class="irm-input">
+        <option value="all">All Domains</option>
+        <option value="physics">Physics</option>
+        <option value="chemistry">Chemistry</option>
+        <option value="biology">Biology</option>
+        <option value="cs">Computer Science</option>
+        <option value="math">Math</option>
+        <option value="general">General</option>
+      </select>
+    </div>
+
+    <section>
+      <h2 class="irm-section-title">Knowledge Nodes</h2>
+      <div id="nodeList" class="irm-node-list"></div>
+    </section>
+
+    <div class="irm-divider"></div>
+
+    <section>
+      <h2 class="irm-section-title">⚠️ Weak Nodes</h2>
+      <div id="weakNodeList" class="irm-node-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="sidebar.js"></script>
+</body>
+
+</html>

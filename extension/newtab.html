@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainDock - Knowledge Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="irm-dashboard-body">
+    <div class="irm-dashboard-container">
+
+        <!-- Header -->
+        <header class="irm-dashboard-header">
+            <div class="irm-header-left">
+                <h1>Knowledge Dashboard</h1>
+                <p class="irm-date" id="currentDate">Today</p>
+            </div>
+            <div class="irm-header-right">
+                <!-- Buttons removed for simplicity -->
+            </div>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <div class="irm-dashboard-grid">
+            <!-- Sidebar -->
+            <aside class="irm-dashboard-sidebar">
+                <!-- Recent Topics -->
+                <div class="irm-dashboard-card">
+                    <h3>Recent Topics</h3>
+                    <div id="recentTopicsList">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="irm-dashboard-card">
+                    <h3>Progress</h3>
+                    <div class="irm-progress-item">
+                        <div class="irm-progress-header">
+                            <span class="irm-progress-label">Concepts</span>
+                            <span class="irm-progress-value" id="conceptsProgress">0/0</span>
+                        </div>
+                        <div class="irm-progress-bar">
+                            <div class="irm-progress-fill" id="conceptsProgressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="irm-progress-item">
+                        <div class="irm-progress-header">
+                            <span class="irm-progress-label">Quizzes</span>
+                            <span class="irm-progress-value" id="quizzesProgress">0/0</span>
+                        </div>
+                        <div class="irm-progress-bar">
+                            <div class="irm-progress-fill" id="quizzesProgressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="irm-dashboard-main">
+                <!-- Active Concept -->
+                <div class="irm-concept-card" id="activeConceptCard">
+                    <div class="irm-concept-header">
+                        <span class="irm-concept-badge" style="color: var(--primary);">
+                            Active Concept
+                        </span>
+                    </div>
+                    <h2 class="irm-concept-title" id="activeConceptTitle">Neural Networks</h2>
+                    <p class="irm-concept-description" id="activeConceptDescription">
+                        Computing systems inspired by biological neural networks that constitute animal brains.
+                    </p>
+                    <div class="irm-concept-tags" id="activeConceptTags">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Knowledge Map -->
+                <div class="irm-concept-card">
+                    <div class="irm-concept-header">
+                        <span class="irm-concept-badge" style="color: var(--accent);">
+                            Knowledge Map
+                        </span>
+                    </div>
+                    <div class="irm-knowledge-map" id="knowledgeMapContainer">
+                        <div class="irm-map-node accent">ML</div>
+                        <div class="irm-map-connector"></div>
+                        <div class="irm-map-node primary">NN</div>
+                        <div class="irm-map-connector"></div>
+                        <div class="irm-map-node muted">DL</div>
+                    </div>
+                </div>
+
+                <!-- Quiz Preview -->
+                <div class="irm-quiz-preview" id="quizPreviewCard">
+                    <div class="irm-quiz-preview-header">
+                        <span class="irm-quiz-preview-badge">
+                            Quick Quiz
+                        </span>
+                    </div>
+                    <p class="irm-quiz-preview-question" id="quizQuestion">
+                        What distinguishes neural networks from traditional programming?
+                    </p>
+                    <div class="irm-quiz-options-grid" id="quizOptionsGrid">
+                        <div class="irm-quiz-preview-option selected">They learn from data</div>
+                        <div class="irm-quiz-preview-option">They use explicit rules</div>
+                        <div class="irm-quiz-preview-option">They require less memory</div>
+                        <div class="irm-quiz-preview-option">They run faster</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="newtab.js"></script>
+</body>
+
+</html>

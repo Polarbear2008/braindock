@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "BrainDock – AI Learning Assistant",
+  "version": "1.0.0",
+  "description": "Turn anything you read into concepts, memory maps, and quick quizzes.",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting",
+    "notifications",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "BrainDock",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "Assets/favicon_io/favicon-16x16.png",
+    "32": "Assets/favicon_io/favicon-32x32.png",
+    "48": "Assets/favicon_io/apple-touch-icon.png",
+    "128": "Assets/favicon_io/android-chrome-128x128.png"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "contentScript.js",
+        "floating-highlighter.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
